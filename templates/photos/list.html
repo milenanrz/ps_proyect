@@ -46,8 +46,7 @@
                 </div>
             </div>
 
-            <form method="get" action="/web/update_photo" style="display:inline;" onsubmit="return confirm('¿Desea modificar la fotografía?');">
-                <input type="hidden" name="photo_id" value="{{ photo.id }}">
+            <form method="get" action="/web/update_photo/{{ photo.id }}" style="display:inline;" onsubmit="return confirm('¿Desea modificar la fotografía?');">
                 <button type="submit" class="btn-minimal">Modificar</button>
             </form>
 

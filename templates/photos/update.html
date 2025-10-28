@@ -2,51 +2,62 @@
 {% block title %} Modificar fotografía {% endblock %}
 {% block content %}
 
-<form class="form-group" method="post" enctype="multipart/form-data" action="/web/update_photo">
+<form class="form-group" method="post" enctype="multipart/form-data" action="/web/update_photo/{{ photo.id }}">
 
     <h2 class="title"><strong>Modificación de una fotografía</strong></h2>
 
+    <!-- ID (solo lectura para referencia) -->
     <div class="form-floating mb-3">
-        <input class="form-control" type="number" min="0" name="photo_id" id="photo_id" placeholder="ID del fotógrafo">
-        <label for="photo_id">Ingrese el ID de la fotografía que desee modificar </label>
+        <input class="form-control" type="number" name="photo_id" id="photo_id" value="{{ photo.id }}" readonly>
+        <label for="photo_id">ID de la fotografía</label>
     </div>
 
+    <!-- Nombre del fotógrafo -->
     <div class="form-floating mb-3">
-        <input class="form-control" type="text" name="photographer_name" id="photographer_name" placeholder="Nombre">
-        <label for="photographer_name"> Nombre del fotógrafo </label>
+        <input class="form-control" type="text" name="photographer_name" id="photographer_name"
+               placeholder="Nombre del fotógrafo" value="{{ photo.photographer_name }}">
+        <label for="photographer_name">Nombre del fotógrafo</label>
     </div>
 
+    <!-- Título -->
     <div class="form-floating mb-3">
-        <input class="form-control" type="text" name="title" id="title" placeholder="Título de la fotografía">
-        <label for="title"> Título </label>
+        <input class="form-control" type="text" name="title" id="title"
+               placeholder="Título de la fotografía" value="{{ photo.title }}">
+        <label for="title">Título de la fotografía</label>
     </div>
 
+    <!-- Categoría -->
     <div class="form-floating mb-3">
         <select class="form-select" name="category" id="category">
-            <option value="" disabled selected>Seleccione un estilo fotográfico</option>
+            <option value="" disabled>Seleccione una categoría</option>
             {% for category in categories %}
-            <option value="{{ category }}">{{ category }}</option>
+            <option value="{{ category }}" {% if photo.category == category %}selected{% endif %}>{{ category }}</option>
             {% endfor %}
         </select>
-        <label for="category"> Categoría </label>
+        <label for="category">Categoría</label>
     </div>
 
+    <!-- Año de captura -->
     <div class="form-floating mb-3">
         <select class="form-select" name="photo_created_at" id="photo_created_at">
-          <option value="" disabled selected>Seleccione un año</option>
-          {% for photo_created_at in range(2025, 1899, -1) %}
-          <option value="{{ photo_created_at }}">{{ photo_created_at }}</option>
-          {% endfor %}
+            <option value="" disabled>Seleccione un año</option>
+            {% for year in range(2025, 1899, -1) %}
+            <option value="{{ year }}" {% if photo.photo_created_at == year %}selected{% endif %}>{{ year }}</option>
+            {% endfor %}
         </select>
         <label for="photo_created_at">Año de captura</label>
     </div>
 
-    <div class="form-floating mb-3">
-        <input class="form-control" type="file" name="photo_image" id="photo_image" placeholder="Ingrese la fotografía" accept="image/*">
-        <label for="photo_image"> Fotografía </label>
+    <!-- Imagen -->
+    <div class="form-floating mb-3 text-center">
+        {% if photo.photo_image_path %}
+        <p>Imagen actual:</p>
+        <img src="{{ photo.photo_image_path }}" alt="Foto actual" style="max-height: 200px; border-radius: 10px; margin-bottom: 10px;">
+        {% endif %}
+        <input class="form-control mt-2" type="file" name="photo_image" id="photo_image" accept="image/*">
+        <label for="photo_image">Nueva fotografía (opcional)</label>
     </div>
 
-    <button type="submit" class="btn-minimal"> Modificar fotografía </button>
+    <button type="submit" class="btn-minimal">Modificar fotografía</button>
 </form>
-
 {% endblock %}
