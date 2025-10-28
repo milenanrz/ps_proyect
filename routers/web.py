@@ -341,6 +341,111 @@ async def logout():
     clear_session(response)
     return response
 
+#all photographers
+@router.get("/photographers_list", response_class=HTMLResponse)
+async def photographers_list(
+        request: Request,
+        page: int = Query(1, ge=1),
+        per_page: int = Query(10, ge=1),
+        session: Session = Depends(get_session)
+):
+
+    total = await crud.count_photographers(session)
+    offset = (page - 1) * per_page
+    photographers = await crud.get_photographers_paginated(session, offset, limit = per_page)
+    total_pages = (total + per_page - 1) // per_page
+    return templates.TemplateResponse("user_operations/photographers_list.html",
+                                      {"request": request,
+                                       "photographers": photographers,
+                                       "page": page,
+                                       "total_pages": total_pages,
+                                       })
+
+#all photos
+@router.get("/photos_list", response_class=HTMLResponse)
+async def photos_list(
+        request: Request,
+        page: int = Query(1, ge=1),
+        per_page: int = Query(10, ge=1),
+        session: Session = Depends(get_session)
+):
+    total = await crud.count_photos(session)
+    offset = (page - 1) * per_page
+    photos = await crud.get_photos_paginated(session, offset, limit=per_page)
+    total_pages = (total + per_page - 1) // per_page
+    return templates.TemplateResponse("user_operations/photographers_list.html",
+                                      {"request": request,
+                                       "photos": photos,
+                                       "page": page,
+                                       "total_pages": total_pages})
+
+
+@router.get("/photographer_filter", response_class=HTMLResponse)
+async def get_search(request: Request):
+    return templates.TemplateResponse("users_operations/photographers_filter.html",
+                                      {"request": request,
+                                       "genres":[genre.value for genre in Genre],
+                                       "nationalities": [nationality.value for nationality in Nationality],
+                                       "photographic_styles_name":[photographic_style_name.value for photographic_style_name in PhotographicStyle]})
+
+@router.post("/photographer_filter", response_class=HTMLResponse)
+async def get_search_process(
+        request: Request,
+        photographer_genre: Optional[str] = Form(None),
+        photographer_nationality: Optional[str] = Form(None),
+        photographer_style: Optional[str] = Form(None),
+        is_alive: Optional[str] = Form(None),
+        session: Session = Depends(get_session)
+):
+
+    if not photographer_genre and not photographer_nationality and not photographer_style and not is_alive:
+        return RedirectResponse("/web/photographers_list", status_code=303)
+
+
+    genre_enum = Genre(photographer_genre) if photographer_genre else None
+    nationality_enum = Nationality(photographer_nationality) if photographer_nationality else None
+    style_enum = PhotographicStyle(photographer_style) if photographer_style else None
+
+    if is_alive == "true":
+        is_alive_bool = True
+    elif is_alive == "false":
+        is_alive_bool = False
+    else:
+        is_alive_bool = None
+
+    photographer = await crud.filter_photographer(session, genre_enum, nationality_enum, style_enum, is_alive_bool)
+    return templates.TemplateResponse("users_operations/photographers_filter.html",
+                                      {"request": request,
+                                       "photographer": photographer,
+                                       "genres":[genre.value for genre in Genre],
+                                       "nationalities":[nationality.value for nationality in Nationality],
+                                       "photographic_styles_name":[photographic_style_name.value for photographic_style_name in PhotographicStyle]})
+
+
+@router.get("/photos_filter", response_class=HTMLResponse)
+async def get_photo_search(request: Request):
+    return templates.TemplateResponse("user_operations/photos_filter.html",
+                                      {"request": request,
+                                       "categories": [category.value for category in PhotographicStyle]})
+
+@router.post("/photos_filter", response_class=HTMLResponse)
+async def get_photo_search_process(
+        request: Request,
+        select_category: Optional[str] = Form(None),
+        session: Session = Depends(get_session)
+):
+
+    if not select_category:
+        return RedirectResponse("/web/photos_list", status_code=303)
+
+    category_enum = PhotographicStyle(select_category) if select_category else None
+
+    photo = await crud.filter_photographer_photo(session, category_enum)
+    return templates.TemplateResponse("user_operations/photos_filter.html",
+                                      {"request": request,
+                                       "photo": photo,
+                                       "categories":[category.value for category in PhotographicStyle]})
+
 #--------------------------------------------------------- PHOTOGRAPHERS ENDPOINTS
 
 #all photographers
@@ -647,16 +752,22 @@ async def get_photo_search_process(
                                        "categories":[category.value for category in PhotographicStyle]})
 
 
-@router.get("/update_photo", response_class=HTMLResponse)
-async def modify_photo(request: Request):
+@router.get("/update_photo/{photo_id}", response_class=HTMLResponse)
+async def modify_photo(request: Request, photo_id: int, session: Session = Depends(get_session)):
+    photo = await session.get(PhotoSQL, photo_id)
+
+    if not photo:
+        raise HTTPException(status_code=404, detail="Fotografía no encontrada")
+
     return templates.TemplateResponse("photos/update.html",
                                       {"request": request,
+                                       "photo": photo,
                                        "categories":[category.value for category in PhotographicStyle]})
 
-@router.post("/update_photo", response_class=HTMLResponse)
+@router.post("/update_photo/{photo_id}", response_class=HTMLResponse)
 async def modify_photo_process(
         request: Request,
-        photo_id: Optional[int] = Form(None),
+        photo_id: int,
         photographer_name: str = Form(...),
         title: Optional[str] = Form(None),
         category: Optional[PhotographicStyle] = Form(None),
@@ -664,18 +775,20 @@ async def modify_photo_process(
         photo_image:Optional[UploadFile] = File(None),
         session: Session = Depends(get_session)
 ):
+    photo = await session.get(PhotoSQL, photo_id)
 
-    if not photo_image:
-        raise HTTPException(status_code=400, detail="Debe subir una imagen")
+    if not photo:
+        raise HTTPException(status_code=400, detail="Fotografía no encontrada")
 
-    image_url = await upload_img_supabase(photo_image, subfolder="photos")
+    if photo_image and photo_image.filename:
+        image_url = await upload_img_supabase(photo_image, subfolder="photos")
+        photo.photo_image_path = image_url
 
     photo_data = PhotoSQL(
         photographer_name=photographer_name,
         title=title,
         category=category,
-        photo_created_at=photo_created_at,
-        photo_image_path=image_url
+        photo_created_at=photo_created_at
     )
 
     photo = await crud.update_photo(session, photo_id, photo_data.dict(exclude_unset=True))
