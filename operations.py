@@ -115,11 +115,16 @@ async def get_photographer(session:Session, photographer_id:int):
 #Get all photographers of the list
 async def count_photographers(session: Session) -> int:
     photographers = select(func.count()).select_from(PhotographerSQL).where(PhotographerSQL.is_deleted == False)
-    result = await session.scalar_one(photographers)
+    result = await session.scalar(photographers)
     return result
 
+
 async def get_photographers_paginated(session: Session, offset: int, limit: int):
-    result = await session.execute(select(PhotographerSQL.is_deleted == False).offset(offset).limit(limit))
+    query = (select(PhotographerSQL)
+             .where(PhotographerSQL.is_deleted == False)
+             .offset(offset)
+             .limit(limit))
+    result = await session.execute(query)
     return result.scalars().all()
 
 #update photographer
@@ -237,5 +242,9 @@ async def count_photos(session: Session) -> int:
 
 
 async def get_photos_paginated(session: Session, offset: int, limit: int):
-    result = await session.execute(select(PhotoSQL).offset(offset).limit(limit))
+    query = (select(PhotoSQL)
+             .where(PhotoSQL.is_deleted == False)
+             .offset(offset)
+             .limit(limit))
+    result = await session.execute(query)
     return result.scalars().all()
