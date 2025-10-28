@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %} Home {% endblock %}
+{% block content %}
+
+
+<h1>Hola, por favor registrate</h1>
+
+
+{% if message %}
+    <div class="alert alert-success" role="alert"> {{ message }} </div>
+{% endif %}
+
+{% endblock %}

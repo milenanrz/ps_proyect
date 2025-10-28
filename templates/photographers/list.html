@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %} Lista de fotógrafos {% endblock %}
+{% block content %}
+
+<h2 class="title"><strong>Todos los fotógrafos</strong></h2>
+
+<div class="container my-4">
+
+    <form method="get" action="/web/new_photographer" style="display:inline;" onsubmit="return confirm('¿Desea agregar un fotógrafo?');">
+        <button type="submit" class="btn-minimal">Agregar</button>
+    </form>
+
+    <form method="get" action="/web/photographer_deleted" style="display:inline;">
+        <button type="submit" class="btn-minimal">Ver eliminados</button>
+    </form>
+
+    <form method="get" action="/web/search_photographer_by_ID" style="display:inline;">
+        <button type="submit" class="btn-minimal">Buscar por ID</button>
+    </form>
+
+    <form method="get" action="/web/search_photographer" style="display:inline;">
+        <button type="submit" class="btn-minimal">Filtro</button>
+    </form>
+
+    <hr>
+
+{% if photographers %}
+        {% for photographer in photographers %}
+           <div class="row">
+               <div class="col-md-6">
+                   <ul>
+                        <li><strong>ID: </strong>{{ photographer.id }}</li>
+                        <li><strong>Nombre: </strong>{{ photographer.name }}</li>
+                        <li><strong>Estado: </strong>{{ "Activo" if photographer.is_alive else "Inactivo" }}</li>
+                        <li><strong>Género: </strong>{{ photographer.genre.value }}</li>
+                        <li><strong>Nacionalidad: </strong>{{ photographer.nationality.value }}</li>
+                        <li><strong>Estilo fotográfico: </strong>{{ photographer.photographic_style_name.value }}</li>
+                        <li><strong>Registrado en: </strong>{{ photographer.created_at }}</li>
+                        <li><strong>Última modificación: </strong>{{ photographer.updated_at }}</li>
+                    </ul>
+               </div>
+
+               <div class="col-md-6">
+                   <div class="photographers">
+                       <img src="{{photographer.photographer_image_path}}" alt="foto-fotógrafo">
+                   </div>
+               </div>
+           </div>
+
+            <form method="post" action="/web/inactive_photographer" style="display:inline;" onsubmit="return confirm('¿Desea inactivar al fotógrafo?');">
+                <input type="hidden" name="photographer_id" value="{{ photographer.id }}">
+                <button type="submit" class="btn-minimal">Marcar como inactivo</button>
+            </form>
+
+            <form method="post" action="/web/delete_photographer" style="display:inline;" onsubmit="return confirm('¿Desea eliminar al fotógrafo?');">
+                <input type="hidden" name="photographer_id" value="{{ photographer.id }}">
+                <button type="submit" class="btn-minimal">Eliminar</button>
+            </form>
+
+            <form method="get" action="/web/update_photographer/{{ photographer.id }}" style="display:inline;" onsubmit="return confirm('¿Desea modificar al fotógrafo?');">
+                <button type="submit" class="btn-minimal">Modificar</button>
+            </form>
+
+            <hr>
+        {% endfor %}
+
+        {% if total_pages > 1 %} <!--muestra la paginación si hay más de una página-->
+            <nav aria-label="Page navigation">
+              <ul class="pagination justify-content-center mt-4">
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                  <a class="page-link" href="?page={{ page - 1 }}&per_page=10">←</a>
+                    <!--resta 1 a la página actual para ir atrás (page-1) y se desactiva al estar en la página 1 (disabled)-->
+                </li>
+
+                {% for p in range(1, total_pages + 1) %} <!--número de páginas, se marca active la que se esté viendo-->
+                  <li class="page-item {% if p == page %}active{% endif %}">
+                    <a class="page-link" href="?page={{ p }}&per_page=10">{{ p }}</a>
+                  </li>
+                {% endfor %}
+
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                  <a class="page-link" href="?page={{ page + 1 }}&per_page=10">→</a>
+                    <!--(page+1) para ir a la siguiente página, se desactive si está en la última página-->
+                </li>
+              </ul>
+            </nav>
+        {% endif %}
+{% else %}
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mx-auto w-50" role="alert">
+            <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.5rem;"></i>
+            <span class="text-center">No hay fotógrafos registrados.</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+{% endif %}
+</div>
+<a type="button" class="btn-minimal" href="/web"> ← Regresar </a>
+
+{% endblock %}

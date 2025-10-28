@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %} Resultados de búsqueda {% endblock %}
+{% block content %}
+
+<h2 class="title"><strong>Resultados para: </strong>"{{ query }}"</h2>
+<hr>
+<div class="container my-4">
+  {% if photos or photographers %}
+  <h3 class="title">Fotografías</h3><br>
+
+    {% for photo in photos %}
+      <div class="row">
+        <div class="col-md-6">
+            <ul>
+                <li><strong>ID: </strong>{{ photo.id }}</li>
+                <li><strong>Título: </strong>{{ photo.title }}</li>
+                <li><strong>Fotógrafo: </strong>{{ photo.photographer_name }}</li>
+                <li><strong>Estilo Fotográfico: </strong>{{ photo.category.value }}</li>
+                <li><strong>Año de Captura: </strong>{{ photo.photo_created_at }}</li>
+                <li><strong>Registrado en: </strong>{{ photo.created_at }}</li>
+                <li><strong>Modificado en: </strong>{{ photo.updated_at }}</li>
+            </ul>
+        </div>
+
+          <div class="col-md-6">
+              <div class="photographies">
+                  <img width="500" height="600" src="{{photo.photo_image_path}}" alt="fotografia">
+              </div>
+          </div>
+      </div>
+  <hr>
+    {% endfor %}
+
+  <hr>
+  <h3 class="title">Fotógrafos</h3><br>
+      {% for photographer in photographers %}
+        <div class="row">
+           <div class="col-md-6">
+               <ul>
+                    <li><strong>ID: </strong>{{ photographer.id }}</li>
+                    <li><strong>Nombre: </strong>{{ photographer.name }}</li>
+                    <li><strong>Estado: </strong>{{ "Activo" if photographer.is_alive else "Inactivo" }}</li>
+                    <li><strong>Género: </strong>{{ photographer.genre.value }}</li>
+                    <li><strong>Nacionalidad: </strong>{{ photographer.nationality.value }}</li>
+                    <li><strong>Estilo fotográfico: </strong>{{ photographer.photographic_style_name.value }}</li>
+                    <li><strong>Registrado en: </strong>{{ photographer.created_at }}</li>
+                    <li><strong>Última modificación: </strong>{{ photographer.updated_at }}</li>
+                </ul>
+           </div>
+
+           <div class="col-md-6">
+               <div class="photographers">
+                   <img src="{{photographer.photographer_image_path}}" alt="foto-fotógrafo">
+               </div>
+           </div>
+        </div>
+        <hr>
+      {% endfor %}
+  {% else %}
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mx-auto w-50" role="alert">
+        <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.5rem;"></i>
+        <span class="text-center">No se encontraron resultados.</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

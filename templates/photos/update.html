@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %} Modificar fotografía {% endblock %}
+{% block content %}
+
+<form class="form-group" method="post" enctype="multipart/form-data" action="/web/update_photo">
+
+    <h2 class="title"><strong>Modificación de una fotografía</strong></h2>
+
+    <div class="form-floating mb-3">
+        <input class="form-control" type="number" min="0" name="photo_id" id="photo_id" placeholder="ID del fotógrafo">
+        <label for="photo_id">Ingrese el ID de la fotografía que desee modificar </label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input class="form-control" type="text" name="photographer_name" id="photographer_name" placeholder="Nombre">
+        <label for="photographer_name"> Nombre del fotógrafo </label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input class="form-control" type="text" name="title" id="title" placeholder="Título de la fotografía">
+        <label for="title"> Título </label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <select class="form-select" name="category" id="category">
+            <option value="" disabled selected>Seleccione un estilo fotográfico</option>
+            {% for category in categories %}
+            <option value="{{ category }}">{{ category }}</option>
+            {% endfor %}
+        </select>
+        <label for="category"> Categoría </label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <select class="form-select" name="photo_created_at" id="photo_created_at">
+          <option value="" disabled selected>Seleccione un año</option>
+          {% for photo_created_at in range(2025, 1899, -1) %}
+          <option value="{{ photo_created_at }}">{{ photo_created_at }}</option>
+          {% endfor %}
+        </select>
+        <label for="photo_created_at">Año de captura</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input class="form-control" type="file" name="photo_image" id="photo_image" placeholder="Ingrese la fotografía" accept="image/*">
+        <label for="photo_image"> Fotografía </label>
+    </div>
+
+    <button type="submit" class="btn-minimal"> Modificar fotografía </button>
+</form>
+
+{% endblock %}

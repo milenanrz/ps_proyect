@@ -1,0 +1,168 @@
+<style>
+    body {
+        background-color: #D6D6D6;
+        color: black;
+        font-family: 'Times New Roman', serif;
+    }
+
+    .title {
+        text-align: center;
+        margin-top: 10px;
+        color: black;
+    }
+
+    /*NAVBAR*/
+
+    .nav-tabs .nav-link {
+        background-color: #8B0000;
+        color: white;
+        border: 1px solid transparent;
+        border-radius: 0;
+        transition: all 0.3s ease;
+        margin-right: 5px;
+        margin-top: 5px;
+    }
+
+    .nav-link:hover {
+        background-color: white;
+        color: #8B0000;
+        border: 1px solid #8B0000;
+    }
+
+    .nav-link.active {
+        background-color: #8B0000;
+        color: white;
+        border: 1px solid #8B0000;
+    }
+
+    /*FOOTER*/
+    footer {
+        margin-top: auto;
+        background-color: #8B0000;
+        color: #6c757d;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .icono-redes i {
+        font-size: 32px;
+        margin-right: 5px;
+        color: white;
+        transition: color 0.3s;
+    }
+
+    .icono-redes i:hover {
+        color: black;
+    }
+
+    .icono-redes a {
+        text-decoration: none;
+    }
+
+    .btn-minimal {
+        margin: 0.3rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        background-color: #8B0000;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+
+    .btn-minimal:hover {
+        background-color: #600000;
+    }
+
+    /*FORM*/
+
+    .form-group {
+        margin: 2rem auto;
+        max-width: 450px;
+        border-color: #600000;
+    }
+
+    .form-control:focus {
+        box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;
+    }
+
+    .form-select:focus {
+        background-color: darkgray;
+        box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;
+    }
+
+    .form-check-input:checked {
+        background-color: #600000;
+        border-color: white;
+        box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;
+    }
+
+    .form-check-input {
+        background-color: #6c757d;
+        border-color: white;
+        transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    .form-check-input:focus {
+        box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;
+        border-color: white;
+    }
+
+    /*PHOTOGRAPHERS LIST */
+    .container {
+        max-width: 1000px;
+        width: 90%; /* usa porcentaje en lugar de px */
+        padding: 20px;
+        margin: 50px auto;
+        font-size: 1.2rem;
+        text-align: left;
+        /*box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;*/
+        box-sizing: border-box;
+    }
+
+    .photographers img {
+        width: 65%;
+        height: 65%;
+        object-fit: contain;
+        margin: 15px;
+        justify-content: flex-end;
+        box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;
+    }
+
+     .pagination .page-item .page-link {
+        color: #fff;
+        background-color: #8B0000;
+        border: none;
+        margin: 0 4px;
+        border-radius: 80px;
+        transition: background-color 0.3s ease;
+
+    }
+
+    .pagination .page-item .page-link:hover {
+        background-color: #600000;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #000; /* negro */
+        color: #fff;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        background-color: #333333;
+        color: white;
+        cursor: not-allowed;
+    }
+
+    /*PHOTOS LIST*/
+    .photographies img {
+        width: 300px;
+        height: auto;
+        object-fit: contain;
+        margin: 15px;
+        justify-content: flex-end;
+        box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;
+    }
+</style>
