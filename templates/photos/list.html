@@ -7,19 +7,19 @@
 <div class="container my-4">
 
     <form method="get" action="/web/new_photo" style="display:inline;" onsubmit="return confirm('¿Desea agregar una fotografía?');">
-        <button type="submit" class="btn-minimal">Agregar</button>
+        <button type="submit" class="btn-minimall">Agregar</button>
     </form>
 
     <form method="get" action="/web/photo_deleted" style="display:inline;">
-        <button type="submit" class="btn-minimal">Ver eliminados</button>
+        <button type="submit" class="btn-minimall">Ver eliminados</button>
     </form>
 
     <form method="get" action="/web/search_photo_by_ID" style="display:inline;">
-        <button type="submit" class="btn-minimal">Buscar por ID</button>
+        <button type="submit" class="btn-minimall">Buscar por ID</button>
     </form>
 
     <form method="get" action="/web/search_photo_by_category" style="display:inline;">
-        <button type="submit" class="btn-minimal">Filtro</button>
+        <button type="submit" class="btn-minimall">Filtro</button>
     </form>
 
     <hr>
@@ -47,12 +47,12 @@
             </div>
 
             <form method="get" action="/web/update_photo/{{ photo.id }}" style="display:inline;" onsubmit="return confirm('¿Desea modificar la fotografía?');">
-                <button type="submit" class="btn-minimal">Modificar</button>
+                <button type="submit" class="btn-minimall">Modificar</button>
             </form>
 
             <form method="post" action="/web/delete_photo" style="display:inline;" onsubmit="return confirm('¿Desea eliminar la fotografía?');">
                 <input type="hidden" name="photo_id" value="{{ photo.id }}">
-                <button type="submit" class="btn-minimal"> Eliminar</button>
+                <button type="submit" class="btn-minimall"> Eliminar</button>
             </form>
             <hr>
     {% endfor %}
@@ -87,6 +87,6 @@
 {% endif %}
 </div>
 
-<a type="button" class="btn-minimal" href="/web"> ← Regresar </a>
+<a type="button" class="btn-minimall" href="/web/admin_dashboard"> ← Regresar </a>
 
 {% endblock %}

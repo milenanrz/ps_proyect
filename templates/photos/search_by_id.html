@@ -2,17 +2,22 @@
 {% block title %} Buscar fotografía por ID {% endblock %}
 {% block content %}
 
-<form class="form-group" method="post" enctype="multipart/form-data" action="/web/search_photo_by_ID">
+<div class="form-page">
+    <div class="form-container">
+        <form method="post" enctype="multipart/form-data" action="/web/search_photo_by_ID">
 
-    <h2 class="title"><strong>Búsqueda por ID</strong></h2>
+            <h2 class="title"><strong>Búsqueda por ID</strong></h2>
 
-    <div class="form-floating mb-3">
-        <input class="form-control" type="number" min="0" name="photo_id" id="photo_id" placeholder="ID de la fotografía">
-        <label for="photo_id">Ingrese el ID a buscar</label>
+            <div class="form-floating mb-3">
+                <input class="form-control" type="number" min="0" name="photo_id" id="photo_id" placeholder="ID de la fotografía">
+                <label for="photo_id">Ingrese el ID a buscar</label>
+            </div>
+
+            <button type="submit" class="btn-minimal">Buscar</button>
+        </form>
     </div>
+</div>
 
-    <button type="submit" class="btn-minimal">Buscar</button>
-</form>
 <hr>
 <h2 class="title"><strong>Resultados</strong></h2>
 
@@ -27,6 +32,7 @@
                     <li><strong>Estilo Fotográfico: </strong>{{ photo.category.value }}</li>
                     <li><strong>Año de Captura: </strong>{{ photo.photo_created_at }}</li>
                     <li><strong>Registrado en: </strong>{{ photo.created_at }}</li>
+                    <li><strong>Modificado en: </strong>{{ photo.updated_at }}</li>
                 </ul>
             </div>
 
@@ -39,12 +45,12 @@
 
         <form method="get" action="/web/update_photo" style="display:inline;" onsubmit="return confirm('¿Desea modificar la fotografía?');">
             <input type="hidden" name="photo_id" value="{{ photo.id }}">
-            <button type="submit" class="btn-minimal">Modificar</button>
+            <button type="submit" class="btn-minimall">Modificar</button>
         </form>
 
         <form method="post" action="/web/delete_photo" style="display:inline;" onsubmit="return confirm('¿Desea eliminar la fotografía?');">
             <input type="hidden" name="photo_id" value="{{ photo.id }}">
-            <button type="submit" class="btn-minimal"> Eliminar</button>
+            <button type="submit" class="btn-minimall"> Eliminar</button>
         </form>
     {% elif request.method == "POST" %}
 

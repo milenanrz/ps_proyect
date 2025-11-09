@@ -7,19 +7,19 @@
 <div class="container my-4">
 
     <form method="get" action="/web/new_photographer" style="display:inline;" onsubmit="return confirm('¿Desea agregar un fotógrafo?');">
-        <button type="submit" class="btn-minimal">Agregar</button>
+        <button type="submit" class="btn-minimall">Agregar</button>
     </form>
 
     <form method="get" action="/web/photographer_deleted" style="display:inline;">
-        <button type="submit" class="btn-minimal">Ver eliminados</button>
+        <button type="submit" class="btn-minimall">Ver eliminados</button>
     </form>
 
     <form method="get" action="/web/search_photographer_by_ID" style="display:inline;">
-        <button type="submit" class="btn-minimal">Buscar por ID</button>
+        <button type="submit" class="btn-minimall">Buscar por ID</button>
     </form>
 
     <form method="get" action="/web/search_photographer" style="display:inline;">
-        <button type="submit" class="btn-minimal">Filtro</button>
+        <button type="submit" class="btn-minimall">Filtro</button>
     </form>
 
     <hr>
@@ -49,16 +49,16 @@
 
             <form method="post" action="/web/inactive_photographer" style="display:inline;" onsubmit="return confirm('¿Desea inactivar al fotógrafo?');">
                 <input type="hidden" name="photographer_id" value="{{ photographer.id }}">
-                <button type="submit" class="btn-minimal">Marcar como inactivo</button>
+                <button type="submit" class="btn-minimall">Marcar como inactivo</button>
             </form>
 
             <form method="post" action="/web/delete_photographer" style="display:inline;" onsubmit="return confirm('¿Desea eliminar al fotógrafo?');">
                 <input type="hidden" name="photographer_id" value="{{ photographer.id }}">
-                <button type="submit" class="btn-minimal">Eliminar</button>
+                <button type="submit" class="btn-minimall">Eliminar</button>
             </form>
 
             <form method="get" action="/web/update_photographer/{{ photographer.id }}" style="display:inline;" onsubmit="return confirm('¿Desea modificar al fotógrafo?');">
-                <button type="submit" class="btn-minimal">Modificar</button>
+                <button type="submit" class="btn-minimall">Modificar</button>
             </form>
 
             <hr>
@@ -93,6 +93,6 @@
         </div>
 {% endif %}
 </div>
-<a type="button" class="btn-minimal" href="/web"> ← Regresar </a>
+<a type="button" class="btn-minimall" href="/web/admin_dashboard"> ← Regresar </a>
 
 {% endblock %}
