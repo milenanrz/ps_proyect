@@ -2,22 +2,24 @@
 {% block title %} Filtro {% endblock %}
 {% block content %}
 
-<h2 class="title"><strong>Filtro</strong></h2>
+<div class="search-page">
+    <div class="search-container">
+        <form class="form-group" method="post" enctype="multipart/form-data" action="/web/photos_filter">
+            <div class="form-floating mb-3">
+                <select class="form-select" name="select_category" id="category">
+                    <option value="">Todos los estilos fotográficos</option>
+                    {% for category in categories %}
+                    <option value="{{ category }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+                <label for="category"> Categoría </label>
+            </div>
 
-<form class="form-group" method="post" enctype="multipart/form-data" action="/web/search_photo_by_category">
-    <div class="form-floating mb-3">
-        <select class="form-select" name="select_category" id="category">
-            <option value="">Todos los estilos fotográficos</option>
-            {% for category in categories %}
-            <option value="{{ category }}">{{ category }}</option>
-            {% endfor %}
-        </select>
-        <label for="category"> Categoría </label>
+            <button type="submit" class="btn-minimall">Buscar</button>
+        </form>
     </div>
-
-    <button type="submit" class="btn-minimal">Buscar</button>
-</form>
-<a type="button" class="btn-minimal" href="/web/user_operations/inicio"> ← Regresar </a>
+</div>
+<a type="button" class="btn-minimall" href="/web/inicio"> ← Regresar </a>
 <hr>
 <h2 class="title"><strong>Resultados</strong></h2>
 
@@ -31,7 +33,6 @@
                         <li><strong>Fotógrafo: </strong>{{ p.photographer_name }}</li>
                         <li><strong>Estilo Fotográfico: </strong>{{ p.category.value }}</li>
                         <li><strong>Año de Captura: </strong>{{ p.photo_created_at }}</li>
-                        <li><strong>Registrado en: </strong>{{ p.created_at }}</li>
                     </ul>
                 </div>
 

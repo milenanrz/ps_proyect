@@ -7,7 +7,7 @@
 <div class="container my-4">
 
   <form method="get" action="/web/photos_filter" style="display:inline;">
-    <button type="submit" class="btn-minimal">Filtro</button>
+    <button type="submit" class="btn-minimall">Filtro</button>
   </form>
 
     <hr>
@@ -21,8 +21,6 @@
                         <li><strong>Fotógrafo: </strong>{{ photo.photographer_name }}</li>
                         <li><strong>Estilo Fotográfico: </strong>{{ photo.category.value }}</li>
                         <li><strong>Año de Captura: </strong>{{ photo.photo_created_at }}</li>
-                        <li><strong>Registrado en: </strong>{{ photo.created_at }}</li>
-                        <li><strong>Modificado en: </strong>{{ photo.updated_at }}</li>
                     </ul>
                 </div>
 
@@ -66,6 +64,6 @@
 {% endif %}
 </div>
 
-<a type="button" class="btn-minimal" href="/web/user_operations/inicio"> ← Regresar </a>
+<a type="button" class="btn-minimall" href="/web/inicio"> ← Regresar </a>
 
 {% endblock %}

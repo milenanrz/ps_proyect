@@ -3,52 +3,56 @@
 
 {% block content %}
 
-<h2 class="title"><strong>Filtro</strong></h2>
+<div class="search-page">
+    <div class="search-container">
+        <form class="form-group" method="post" enctype="multipart/form-data" action="/web/photographers_filter">
 
-<form class="form-group" method="post" enctype="multipart/form-data" action="/web/search_photographer">
+            <div class="form-floating mb-3">
+                <select class="form-select" name="is_alive" id="is_alive">
+                    <option value="">Todos</option>
+                    <option value="true">Activos</option>
+                    <option value="false">Inactivos</option>
+                </select>
+                <label for="is_alive">Estado</label>
+            </div>
 
-    <div class="form-floating mb-3">
-        <select class="form-select" name="is_alive" id="is_alive">
-            <option value="">Todos</option>
-            <option value="true">Activos</option>
-            <option value="false">Inactivos</option>
-        </select>
-        <label for="is_alive">Estado</label>
+            <div class="form-floating mb-3">
+                <select class="form-select" name="photographer_genre" id="genre">
+                    <option value="">Todos los géneros</option>
+                    {% for genre in genres %}
+                    <option value="{{ genre }}">{{ genre }}</option>
+                    {% endfor %}
+                </select>
+                <label for="genre">Género</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" name="photographer_nationality" id="nationality">
+                    <option value="">Todas las nacionalidades</option>
+                    {% for nationality in nationalities %}
+                    <option value="{{ nationality }}">{{ nationality }}</option>
+                    {% endfor %}
+                </select>
+                <label for="nationality"> Nacionalidad </label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" name="photographer_style" id="photographic_style_name">
+                    <option value="">Todos los estilos fotográficos</option>
+                    {% for photographic_style_name in photographic_styles_name %}
+                    <option value="{{ photographic_style_name }}">{{ photographic_style_name }}</option>
+                    {% endfor %}
+                </select>
+                <label for="photographic_style_name"> Estilo fotográfico </label>
+            </div>
+
+            <button type="submit" class="btn-minimall"> Filtrar </button>
+        </form>
+
     </div>
+</div>
 
-    <div class="form-floating mb-3">
-        <select class="form-select" name="photographer_genre" id="genre">
-            <option value="">Todos los géneros</option>
-            {% for genre in genres %}
-            <option value="{{ genre }}">{{ genre }}</option>
-            {% endfor %}
-        </select>
-        <label for="genre">Género</label>
-    </div>
-
-    <div class="form-floating mb-3">
-        <select class="form-select" name="photographer_nationality" id="nationality">
-            <option value="">Todas las nacionalidades</option>
-            {% for nationality in nationalities %}
-            <option value="{{ nationality }}">{{ nationality }}</option>
-            {% endfor %}
-        </select>
-        <label for="nationality"> Nacionalidad </label>
-    </div>
-
-    <div class="form-floating mb-3">
-        <select class="form-select" name="photographer_style" id="photographic_style_name">
-            <option value="">Todos los estilos fotográficos</option>
-            {% for photographic_style_name in photographic_styles_name %}
-            <option value="{{ photographic_style_name }}">{{ photographic_style_name }}</option>
-            {% endfor %}
-        </select>
-        <label for="photographic_style_name"> Estilo fotográfico </label>
-    </div>
-
-    <button type="submit" class="btn-minimal"> Filtrar </button>
-</form>
-<a type="button" class="btn-minimal" href="/web/user_operations/inicio"> ← Regresar </a>
+<a type="button" class="btn-minimall" href="/web/inicio"> ← Regresar </a>
 <hr>
 
 <h2 class="title"><strong>Resultados</strong></h2>
