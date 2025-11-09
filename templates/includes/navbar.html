@@ -5,7 +5,7 @@
         </button>
         <a class="navbar-brand" href="#"><img src="/images/logo.png" alt="logo" width="110" height="100"></a>
         <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 
                 {% if not request.state.user %}
                     <li class="nav-item">
@@ -25,21 +25,11 @@
                       <a class="nav-link" href="/web/admin_dashboard">Home</a>
                     </li>
 
-                    <li class="nav-item">
-                      <a class="nav-link" href="/web/all_users">Gestión de Usuarios</a>
-                    </li>
-
-                    <li class="nav-item">
-                      <a class="nav-link" href="/web/all_photographers">Gestión de Fotógrafos</a>
-                    </li>
-
-                    <li class="nav-item">
-                      <a class="nav-link" href="/web/all_photos">Gestión de Fotografías</a>
-                    </li>
 
                     <li class="nav-item">
                       <a class="nav-link" href="/web/logout">Cerrar Sesión</a>
                     </li>
+
                 {% else %}
                     <li class="nav-item">
                       <a class="nav-link" href="/web/inicio">Home</a>
@@ -50,14 +40,15 @@
                     <li class="nav-item">
                       <a class="nav-link" href="/web/logout">Cerrar Sesión</a>
                     </li>
+
+                    <form class="d-flex position-relative" role="search" method="get" action="/web/search">
+                        <input class="form-control me-2" type="search" name="query" id="searchInput" placeholder="Search" aria-label="Search" autocomplete="off"/>
+                        <button type="submit" class="btn-minimal">Search</button>
+                        <ul id="sugerencias" class="list-group position-absolute w-100" style="top: 100%; z-index: 1000;"></ul>
+                    </form>
+
                 {% endif %}
             </ul>
-
-            <form class="d-flex" role="search" method="get" action="/web/search">
-                <input class="form-control me-2" type="search" name="query" id="searchInput" placeholder="Search" aria-label="Search" autocomplete="off"/>
-                <button type="submit" class="btn-minimal">Search</button>
-                <ul id="sugerencias" class="list-group position-absolute w-100" style="top: 100%; z-index: 1000;"></ul>
-            </form>
         </div>
     </div>
 </nav>
