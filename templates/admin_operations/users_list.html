@@ -5,6 +5,13 @@
 <h2 class="title"><strong>Usuarios registrados</strong></h2>
 
 <div class="container my-4">
+
+    <form method="get" action="/web/search_user" style="display:inline;">
+        <button type="submit" class="btn-minimall">Filtro</button>
+    </form>
+
+    <hr>
+
     {% if users %}
         {% for user in users %}
             <div class="row">
@@ -24,17 +31,17 @@
 
             <form method="post" action="/web/inactive_user" style="display:inline;" onsubmit="return confirm('¿Desea marcar como inactivo al usuario?');">
                 <input type="hidden" name="user_id" value="{{ user.id }}">
-                <button type="submit" class="btn-minimal">Marcar como inactivo</button>
+                <button type="submit" class="btn-minimall">Marcar como inactivo</button>
             </form>
 
             <form method="post" action="/web/delete_user" style="display:inline;" onsubmit="return confirm('¿Desea eliminar al usuario?');">
                 <input type="hidden" name="user_id" value="{{ user.id }}">
-                <button type="submit" class="btn-minimal">Eliminar</button>
+                <button type="submit" class="btn-minimall">Eliminar</button>
             </form>
 
-            <form method="get" action="/web/update_user" style="display:inline;" onsubmit="return confirm('¿Desea modificar al usuario?');">
+            <form method="get" action="/web/update_user/{{ user.id }}" style="display:inline;" onsubmit="return confirm('¿Desea modificar al usuario?');">
                 <input type="hidden" name="user_id" value="{{ user.id }}">
-                <button type="submit" class="btn-minimal">Modificar</button>
+                <button type="submit" class="btn-minimall">Modificar</button>
             </form>
 
             <hr>
@@ -64,11 +71,11 @@
     {% else %}
         <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mx-auto w-50" role="alert">
             <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.5rem;"></i>
-            <span class="text-center">No hay fotógrafos registrados.</span>
+            <span class="text-center">No hay usuarios registrados.</span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     {% endif %}
 </div>
-<a type="button" class="btn-minimal" href="/web/admin_dashboard"> ← Regresar </a>
+<a type="button" class="btn-minimall" href="/web/admin_dashboard"> ← Regresar </a>
 
 {% endblock %}
