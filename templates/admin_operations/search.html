@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block tilte %} Búsqueda de Usuarios {% endblock %}
+{% block content %}
+
+<h2 class="title"><strong>Buscar usuarios</strong></h2>
+
+<div class="form-page">
+    <div class="form-container">
+        <form method="post" enctype="multipart/form-data" action="/web/search_user">
+
+            <div class="form-floating mb-3">
+                <select class="form-select" name="genre" id="genre">
+                    <option value="" disabled selected>Seleccione</option>
+                    {% for genre in genres %}
+                    <option value="{{ genre }}">{{ genre }}</option>
+                    {% endfor %}
+                </select>
+                <label for="genre">Género</label>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <select class="form-select" name="nationality" id="nationality">
+                    <option value="" disabled selected>Seleccione</option>
+                    {% for nationality in nationalities %}
+                    <option value="{{ nationality }}">{{ nationality }}</option>
+                    {% endfor %}
+                </select>
+                <label for="nationality"> País </label>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <input class="form-control" type="email" name="email" id="email" placeholder="Correo electrónico">
+                <label for="email">Correo electrónico</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" name="estado" id="estado">
+                    <option value="">Seleccione</option>
+                    <option value="true">Activos</option>
+                    <option value="false">Inactivos</option>
+                </select>
+                <label for="estado">Estado</label>
+            </div>
+
+
+            <button type="submit" class="btn-minimal">Buscar</button>
+        </form>
+    </div>
+</div>
+
+<a type="button" class="btn-minimall" href="/web/all_users"> ← Regresar </a>
+<hr>
+
+<h2 class="title"><strong>Resultados</strong></h2>
+
+<div class="container my-4">
+    {% if users %}
+        {% for user in users %}
+            <div class="row">
+                <div class="col-md-6">
+                    <ul>
+                        <li><strong>ID: </strong>{{ user.id }}</li>
+                        <li><strong>Username: </strong>{{ user.name }}</li>
+                        <li><strong>Género: </strong>{{ user.genre.value }}</li>
+                        <li><strong>Nacionalidad: </strong>{{ user.nationality.value }}</li>
+                        <li><strong>Email: </strong>{{ user.email }}</li>
+                        <li><strong>Registrado en: </strong>{{ user.created_at }}</li>
+                        <li><strong>Estado: </strong>{{ "Activo" if user.estado else "Inactivo" }}</li>
+                        <li><strong>Última modificación: </strong>{{ user.updated_at }}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <form method="post" action="/web/inactive_user" style="display:inline;" onsubmit="return confirm('¿Desea marcar como inactivo al usuario?');">
+                <input type="hidden" name="user_id" value="{{ user.id }}">
+                <button type="submit" class="btn-minimall">Marcar como inactivo</button>
+            </form>
+
+            <form method="post" action="/web/delete_user" style="display:inline;" onsubmit="return confirm('¿Desea eliminar al usuario?');">
+                <input type="hidden" name="user_id" value="{{ user.id }}">
+                <button type="submit" class="btn-minimall">Eliminar</button>
+            </form>
+
+            <form method="get" action="/web/update_user/{{ user.id }}" style="display:inline;" onsubmit="return confirm('¿Desea modificar al usuario?');">
+                <input type="hidden" name="user_id" value="{{ user.id }}">
+                <button type="submit" class="btn-minimall">Modificar</button>
+            </form>
+
+            <hr>
+        {% endfor %}
+
+        {% if total_pages > 1 %} <!--muestra la paginación si hay más de una página-->
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mt-4">
+                    <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ page - 1 }}&per_page=10">←</a>
+                        <!--resta 1 a la página actual para ir atrás (page-1) y se desactiva al estar en la página 1 (disabled)-->
+                    </li>
+
+                    {% for p in range(1, total_pages + 1) %} <!--número de páginas, se marca active la que se esté viendo-->
+                        <li class="page-item {% if p == page %}active{% endif %}">
+                            <a class="page-link" href="?page={{ p }}&per_page=10">{{ p }}</a>
+                        </li>
+                    {% endfor %}
+
+                    <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ page + 1 }}&per_page=10">→</a>
+                        <!--(page+1) para ir a la siguiente página, se desactive si está en la última página-->
+                    </li>
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mx-auto w-50" role="alert">
+            <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.5rem;"></i>
+            <span class="text-center">No hay usuarios registrados.</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
