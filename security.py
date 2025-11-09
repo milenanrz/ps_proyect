@@ -1,8 +1,10 @@
 from itsdangerous import URLSafeSerializer
 from fastapi import FastAPI, Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
+from passlib.context import CryptContext
 
 serializer = URLSafeSerializer("SECRET_KEY")
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def set_session(response, data: dict):
     session_data = serializer.dumps(data)
