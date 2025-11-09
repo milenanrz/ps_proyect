@@ -2,6 +2,13 @@
 {% block title %} Dashboard {% endblock %}
 {% block content %}
 
-<h1>Bienvenido {{ name }}</h1>
+<h1 class="title"><strong>Bienvenido {{ name }}</strong></h1>
+<br>
+<div style="display: flex; justify-content: center; gap: 20px;">
+    <a class="btn-minimall" style="display:inline" href="/web/all_users">Gestión de usuarios</a>
+    <a class="btn-minimall" style="display:inline" href="/web/all_photographers">Gestión de fotógrafos</a>
+    <a class="btn-minimall" style="display:inline" href="/web/all_photos">Gestión de fotógrafías</a>
+</div>
 
+<br>
 {% endblock %}
