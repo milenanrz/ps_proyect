@@ -22,43 +22,37 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
 
 <script>
-const input = document.getElementById("searchInput");
-const sugerenciasList = document.getElementById("sugerencias");
+const input = document.getElementById('searchInput');
+const sugerencias = document.getElementById('sugerencias');
 
-input.addEventListener("input", async () => {
+input.addEventListener('input', async () => {
   const query = input.value.trim();
-  if (query.length < 2) {
-    sugerenciasList.innerHTML = "";
-    return;
-  }
+  sugerencias.innerHTML = '';
 
-  const response = await fetch(`/api/sugerencias?query=${encodeURIComponent(query)}`);
-  const data = await response.json();
+  if (query.length < 2) return; // no busca si hay menos de 2 letras
 
-  sugerenciasList.innerHTML = "";
+  const res = await fetch(`/web/suggestions?query=${encodeURIComponent(query)}`);
+  const data = await res.json();
+
   data.forEach(item => {
-    const li = document.createElement("li");
+    const li = document.createElement('li');
+    li.classList.add('list-group-item', 'list-group-item-action');
     li.textContent = item;
-    li.classList.add("list-group-item", "list-group-item-action");
-    li.style.cursor = "pointer";
-
-    li.addEventListener("click", () => {
+    li.addEventListener('click', () => {
       input.value = item;
-      sugerenciasList.innerHTML = "";
+      sugerencias.innerHTML = '';
     });
-
-    sugerenciasList.appendChild(li);
+    sugerencias.appendChild(li);
   });
 });
 
 // Cerrar sugerencias al hacer clic fuera
-document.addEventListener("click", (e) => {
-  if (!input.contains(e.target) && !sugerenciasList.contains(e.target)) {
-    sugerenciasList.innerHTML = "";
+document.addEventListener('click', (e) => {
+  if (!sugerencias.contains(e.target) && e.target !== input) {
+    sugerencias.innerHTML = '';
   }
 });
 </script>
-
 
 </body>
 </html>
