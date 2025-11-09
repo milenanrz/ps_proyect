@@ -12,13 +12,10 @@
       <div class="row">
         <div class="col-md-6">
             <ul>
-                <li><strong>ID: </strong>{{ photo.id }}</li>
                 <li><strong>Título: </strong>{{ photo.title }}</li>
                 <li><strong>Fotógrafo: </strong>{{ photo.photographer_name }}</li>
                 <li><strong>Estilo Fotográfico: </strong>{{ photo.category.value }}</li>
                 <li><strong>Año de Captura: </strong>{{ photo.photo_created_at }}</li>
-                <li><strong>Registrado en: </strong>{{ photo.created_at }}</li>
-                <li><strong>Modificado en: </strong>{{ photo.updated_at }}</li>
             </ul>
         </div>
 
@@ -37,14 +34,11 @@
         <div class="row">
            <div class="col-md-6">
                <ul>
-                    <li><strong>ID: </strong>{{ photographer.id }}</li>
                     <li><strong>Nombre: </strong>{{ photographer.name }}</li>
                     <li><strong>Estado: </strong>{{ "Activo" if photographer.is_alive else "Inactivo" }}</li>
                     <li><strong>Género: </strong>{{ photographer.genre.value }}</li>
                     <li><strong>Nacionalidad: </strong>{{ photographer.nationality.value }}</li>
                     <li><strong>Estilo fotográfico: </strong>{{ photographer.photographic_style_name.value }}</li>
-                    <li><strong>Registrado en: </strong>{{ photographer.created_at }}</li>
-                    <li><strong>Última modificación: </strong>{{ photographer.updated_at }}</li>
                 </ul>
            </div>
 
@@ -59,7 +53,7 @@
   {% else %}
     <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mx-auto w-50" role="alert">
         <i class="bi bi-exclamation-circle-fill me-2" style="font-size: 1.5rem;"></i>
-        <span class="text-center">No se encontraron resultados.</span>
+        <span class="text-center">No se encontraron coincidencias.</span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   {% endif %}
