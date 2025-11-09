@@ -1,3 +1,4 @@
+from enum import verify
 from typing import Optional
 
 from fastapi import APIRouter, Request, Query, Depends, Form, File, HTTPException, UploadFile
@@ -22,11 +23,27 @@ max_intentos = 3
 tiempo_bloqueo = 15
 
 @router.get("/", response_class=HTMLResponse)
-async def home(request:Request):
+async def home(request:Request, session: Session = Depends(get_session)):
     logout = request.query_params.get("logout")
     print("logout =", logout)
     message = "Sesión cerrada exitosamente." if logout == "1" else None
-    return templates.TemplateResponse("home.html", {"request": request, "message": message})
+
+    photographers_query = (select(PhotographerSQL)
+                     .where(PhotographerSQL.is_deleted == False)
+                     .order_by(PhotographerSQL.id)
+                     .limit(4))
+    photographers = (await session.scalars(photographers_query)).all()
+
+    photos_query = (select(PhotoSQL)
+                    .where(PhotoSQL.is_deleted == False)
+                    .order_by(PhotoSQL.id)
+                    .limit(4))
+    photos = (await session.scalars(photos_query)).all()
+
+    return templates.TemplateResponse("home.html", {"request": request,
+                                                    "message": message,
+                                                    "photographers": photographers,
+                                                    "photos": photos,})
 
 
 @router.get("/search", response_class=HTMLResponse)
@@ -65,23 +82,35 @@ async def search(request: Request, query: str = "", session: Session = Depends(g
     )
 
 
-@router.get("/api/sugerencias")
-async def sugerencias(query: str = "", session: Session = Depends(get_session)):
+@router.get("/suggestions")
+async def suggestions(query: str = "", session: Session = Depends(get_session)):
     if not query:
         return JSONResponse([])
 
-    # Buscar coincidencias parciales en títulos, descripciones o etiquetas
-    fotos_stmt = select(PhotoSQL.title).where(PhotoSQL.title.ilike(f"%{query}%"))
-    fotografos_stmt = select(PhotographerSQL.name).where(PhotographerSQL.name.ilike(f"%{query}%"))
+    # Buscar coincidencias de fotos
+    stmt_photos = select(PhotoSQL.title).where(
+        or_(
+            PhotoSQL.title.ilike(f"%{query}%"),
+            cast(PhotoSQL.category, String).ilike(f"%{query}%"),
+            PhotoSQL.photographer_name.ilike(f"%{query}%")
+        )
+    ).limit(5)
+    photos = (await session.scalars(stmt_photos)).all()
 
-    fotos = (await session.scalars(fotos_stmt)).all()
-    fotografos = (await session.scalars(fotografos_stmt)).all()
+    # Buscar coincidencias de fotógrafos
+    stmt_photographers = select(PhotographerSQL.name).where(
+        or_(
+            PhotographerSQL.name.ilike(f"%{query}%"),
+            cast(PhotographerSQL.genre, String).ilike(f"%{query}%"),
+            cast(PhotographerSQL.nationality, String).ilike(f"%{query}%"),
+            cast(PhotographerSQL.photographic_style_name, String).ilike(f"%{query}%")
+        )
+    ).limit(5)
+    photographers = (await session.scalars(stmt_photographers)).all()
 
-    # Elimina duplicados y combina
-    sugerencias = list(set(fotos + fotografos))
-    sugerencias = sugerencias[:10]  # máximo 10 resultados
-
-    return JSONResponse(sugerencias)
+    # Combinar y eliminar duplicados
+    suggestions = list(set(photos + photographers))
+    return JSONResponse(suggestions)
 
 #----------------------------------------------------------------- USERS AND ADMIN ENDPOINTS
 
@@ -215,8 +244,51 @@ async def login_process(
     set_session(response, {"email": user.email, "name": user.name})
     return response
 
-"""@router.get("/change_password", response_class=HTMLResponse)
-async def change_password(request:Request, username:str, new_password:str):"""
+@router.get("/change_password", response_class=HTMLResponse)
+async def change_password(request:Request):
+    return templates.TemplateResponse("user_operations/change_password.html",
+                                      {"request": request})
+
+@router.post("/change_password", response_class=HTMLResponse)
+async def change_password_process(
+        request:Request,
+        email: str = Form(...),
+        new_password: str = Form(...),
+        confirm_password: str = Form(...),
+        session:Session = Depends(get_session),
+):
+    result = await session.execute(select(UserSQL).where(UserSQL.email == email))
+    user = result.scalar_one_or_none()
+
+    if not user:
+        message = "El correo no está registrado"
+        return templates.TemplateResponse("user_operations/change_password.html",
+                                          {"request": request,
+                                           "message": message})
+
+
+    if new_password != confirm_password:
+        message = "Las contraseñas no coinciden."
+        return templates.TemplateResponse("user_operations/change_password.html",
+                                          {"request": request,
+                                           "message": message})
+
+    if user.password == new_password:
+        message = "La nueva contraseña no puede ser igual a la anterior"
+        return templates.TemplateResponse("user_operations/change_password.html",
+                                          {"request": request,
+                                           "message": message})
+
+    user.password = new_password
+    await session.commit()
+
+    response = templates.TemplateResponse("autentication/login.html",
+                                      {"request": request,
+                                       "message": "Constraseña actualizada correctamente!"})
+
+    clear_session(response)
+    return response
+
 
 @router.get("/admin_dashboard", response_class=HTMLResponse)
 async def admin_dashboard(request:Request):
@@ -243,17 +315,23 @@ async def users_list(
                                        "page": page,
                                        "total_pages": total_pages})
 
-@router.get("/update_user", response_class=HTMLResponse)
-async def modify_user(request: Request):
+@router.get("/update_user/{user_id}", response_class=HTMLResponse)
+async def modify_user(request: Request, user_id: int, session: Session = Depends(get_session)):
+    user = await session.get(UserSQL, user_id)
+
+    if not user:
+        raise  HTTPException(status_code=404, detail="Usuario no encontrado")
+
     return templates.TemplateResponse("admin_operations/update.html",
                                       {"request": request,
+                                       "user": user,
                                        "genres": [genre.value for genre in Genre],
                                        "nationalities": [nationality.value for nationality in Nationality]})
 
-@router.post("/update_user", response_class=HTMLResponse)
+@router.post("/update_user/{user_id}", response_class=HTMLResponse)
 async def modify_user_process(
         request: Request,
-        user_id: Optional[int] = Form(None),
+        user_id: int,
         name: str = Form(...),
         genre: Optional[Genre] = Form(None),
         nationality: Optional[Nationality] = Form(None),
@@ -261,17 +339,21 @@ async def modify_user_process(
         #user_image:Optional[UploadFile] = File(None),
         session: Session = Depends(get_session)
 ):
-    #if not photographer_image:
-        #raise HTTPException(status_code=400, detail="Debes subir una imagen")
 
-    #image_url = await upload_img_supabase(photographer_image, subfolder="photographers")
+    user = await session.get(UserSQL, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+
+
+    #if user_image and user_image.filename:
+        #image_url = await upload_img_supabase(photographer_image, subfolder="photographers")
+        #user.user_image_path = image_url
 
     user_data = UserSQL(
         name=name,
         genre=genre,
         nationality=nationality,
         description=description
-        #photographer_image_path=image_url
     )
 
     user = await crud.update_user(session, user_id, user_data.dict(exclude_unset=True))
@@ -373,22 +455,22 @@ async def photos_list(
     offset = (page - 1) * per_page
     photos = await crud.get_photos_paginated(session, offset, limit=per_page)
     total_pages = (total + per_page - 1) // per_page
-    return templates.TemplateResponse("user_operations/photographers_list.html",
+    return templates.TemplateResponse("user_operations/photos_list.html",
                                       {"request": request,
                                        "photos": photos,
                                        "page": page,
                                        "total_pages": total_pages})
 
 
-@router.get("/photographer_filter", response_class=HTMLResponse)
+@router.get("/photographers_filter", response_class=HTMLResponse)
 async def get_search(request: Request):
-    return templates.TemplateResponse("users_operations/photographers_filter.html",
+    return templates.TemplateResponse("user_operations/photographers_filter.html",
                                       {"request": request,
                                        "genres":[genre.value for genre in Genre],
                                        "nationalities": [nationality.value for nationality in Nationality],
                                        "photographic_styles_name":[photographic_style_name.value for photographic_style_name in PhotographicStyle]})
 
-@router.post("/photographer_filter", response_class=HTMLResponse)
+@router.post("/photographers_filter", response_class=HTMLResponse)
 async def get_search_process(
         request: Request,
         photographer_genre: Optional[str] = Form(None),
@@ -414,7 +496,7 @@ async def get_search_process(
         is_alive_bool = None
 
     photographer = await crud.filter_photographer(session, genre_enum, nationality_enum, style_enum, is_alive_bool)
-    return templates.TemplateResponse("users_operations/photographers_filter.html",
+    return templates.TemplateResponse("user_operations/photographers_filter.html",
                                       {"request": request,
                                        "photographer": photographer,
                                        "genres":[genre.value for genre in Genre],
