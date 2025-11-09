@@ -2,12 +2,59 @@
 {% block title %} Home {% endblock %}
 {% block content %}
 
-
-<h1>Hola, por favor registrate</h1>
-
-
 {% if message %}
-    <div class="alert alert-success" role="alert"> {{ message }} </div>
+    <div class="alert alert-success"> {{ message }} </div>
 {% endif %}
+
+<section class="header">
+    <div class="header-overlay">
+        <div class="header-text">
+            <h2>Captura la esencia de cada instante </h2>
+            <p>Aprende a transmitir el sentimiento del momento en una imagen con tu propio estilo</p>
+            <div class="header-btn">
+                <a href="/web/registro" class="btn-minimal">Registrarse</a>
+                <a href="/web/login" class="btn-minimal">Iniciar sesión</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <h2>Sobre nosotros</h2>
+    <p>Somos una comunidad dedicada a enseñar la historia, las técnicas y los componentes de la fotografía.
+    Aquí puedes descubrir fotógrafos, compartir tus obras y encontrar inspiración en la sencillez de cada imagen.</p>
+</section>
+
+<section class="contenido">
+    <h2>Fotógrafos destacados</h2>
+    <div class="grid-container">
+        {% for photographer in photographers %}
+        <div class="card">
+            <img src="{{ photographer.photographer_image_path }}" alt="{{ photographer.name }}">
+            <h5>{{ photographer.name }}</h5>
+            <p>{{ photographer.photographic_style_name.value }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="contenido">
+    <h2>Fotografías destacadas</h2>
+    <div class="grid-container">
+        {% for photo in photos %}
+        <div class="card">
+            <img src="{{ photo.photo_image_path }}" alt="{{ photo.title }}">
+            <h5>{{ photo.title }}</h5>
+            <p>{{ photo.photographer_name }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="register-invite">
+  <h3>¿Quieres ver más contenido?</h3>
+  <p>Regístrate y disfruta de todo el catálogo de fotógrafos y fotografías disponibles.</p>
+  <a href="/web/registro" class="register-btn">Registrarte</a>
+</section>
 
 {% endblock %}
