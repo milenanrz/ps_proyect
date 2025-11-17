@@ -2,10 +2,11 @@
 {% block title %} Modificar fotógrafo {% endblock %}
 {% block content %}
 
+<h2 class="title"><strong>Modificación fotógrafo</strong></h2>
+
 <div class="form-page">
     <div class="form-container">
         <form method="post" enctype="multipart/form-data" action="/web/update_photographer/{{ photographer.id }}">
-            <h2 class="title"><strong>Modificación de un fotógrafo</strong></h2>
 
             <input type="hidden" name="photographer_id" value="{{ photographer.id if photographer else '' }}">
 
@@ -65,4 +66,5 @@
         </form>
     </div>
 </div>
+<a type="button" class="btn-minimall" href="/web/all_photographers"> ← Regresar </a>
 {% endblock %}

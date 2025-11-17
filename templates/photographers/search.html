@@ -18,7 +18,7 @@
 
             <div class="form-floating mb-3">
                 <select class="form-select" name="photographer_genre" id="genre">
-                    <option value="">Todos los géneros</option>
+                    <option value="">Seleccione</option>
                     {% for genre in genres %}
                     <option value="{{ genre }}">{{ genre }}</option>
                     {% endfor %}
@@ -28,7 +28,7 @@
 
             <div class="form-floating mb-3">
                 <select class="form-select" name="photographer_nationality" id="nationality">
-                    <option value="">Todas las nacionalidades</option>
+                    <option value="">Seleccione</option>
                     {% for nationality in nationalities %}
                     <option value="{{ nationality }}">{{ nationality }}</option>
                     {% endfor %}
@@ -38,7 +38,7 @@
 
             <div class="form-floating mb-3">
                 <select class="form-select" name="photographer_style" id="photographic_style_name">
-                    <option value="">Todos los estilos fotográficos</option>
+                    <option value="">Seleccione</option>
                     {% for photographic_style_name in photographic_styles_name %}
                     <option value="{{ photographic_style_name }}">{{ photographic_style_name }}</option>
                     {% endfor %}
