@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %} Mi Perfil {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+
+        <!-- Izquierda -->
+        <div class="col-md-4 text-center p-3 border rounded">
+            <img src="{{ user.user_image_path or '/images/default_photo.jpeg' }}"
+                 class="rounded-circle mb-3"
+                 width="180" height="180" style="object-fit: cover; box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000; " alt="Foto de perfil">
+
+            <p><strong>Username: </strong>{{ user.name }}</p>
+            <p><strong>Género: </strong>{{ user.genre.value }}</p>
+            <p><strong>País: </strong>{{ user.nationality.value }}</p>
+            <p><strong>Email: </strong>{{ user.email }}</p>
+
+            <a href="/web/perfil/editar" class="btn btn-outline-dark mt-2">Editar Perfil</a>
+            <form action="/web/perfil/eliminar_foto" method="post">
+                <button type="submit" class="btn btn-danger mt-2">Eliminar foto de perfil</button>
+            </form>
+        </div>
+
+        <!-- Derecha -->
+        <div class="col-md-8 p-4 border rounded">
+            <h5><strong>Actividad en progreso</strong></h5>
+            <p>Curso: Fotografía Urbana</p>
+
+            <div class="progress">
+                <div class="progress-bar" role="progressbar"></div>
+            </div>
+
+            <a href="#" class="btn btn-dark mt-3">Continuar</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

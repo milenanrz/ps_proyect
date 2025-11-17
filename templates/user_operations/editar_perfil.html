@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %} Editar Perfil {% endblock %}
+{% block content %}
+<div class="container mt-5">
+
+    <form action="/web/perfil/editar" method="post" enctype="multipart/form-data" class="mt-4">
+
+        <div class="row">
+            <!-- IZQUIERDA -->
+            <div class="col-md-4 text-center">
+                {% if user and user.user_image_path %}
+                <img src="{{ user.user_image_path or '/images/default_photo.jpeg' }}" alt="Foto actual" class="rounded-circle mb-3"
+                     width="180" height="180" style="object-fit: cover;">
+                {% endif %}
+                <input class="form-control mt-2" type="file" name="user_image" id="user_image" accept="image/*">
+                <label for="user_image">Cambiar foto del perfil</label>
+            </div>
+
+            <!-- DERECHA -->
+            <div class="col-md-8">
+                 <div class="form-floating mb-3">
+                    <input class="form-control" type="text" name="name" id="name"
+                           placeholder="Username" value="{{ user.name }}" required>
+                    <label for="name">Username</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select class="form-select" name="genre" id="genre" required>
+                        <option value="">Seleccione</option>
+                        {% for genre in genres %}
+                        <option value="{{ genre }}" {% if user.genre == genre %}selected{% endif %}>{{ genre }}</option>
+                        {% endfor %}
+                    </select>
+                    <label for="genre">Género</label>
+                </div>
+
+                <!-- Nacionalidad -->
+                <div class="form-floating mb-3">
+                    <select class="form-select" name="nationality" id="nationality" required>
+                        <option value="">Seleccione</option>
+                        {% for nationality in nationalities %}
+                        <option value="{{ nationality }}" {% if user.nationality == nationality %}selected{% endif %}>{{ nationality }}</option>
+                        {% endfor %}
+                    </select>
+                    <label for="nationality">País</label>
+                </div>
+
+                <button class="btn-minimal">Guardar cambios</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
