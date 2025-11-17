@@ -5,6 +5,13 @@
         font-family: 'Times New Roman', serif;
     }
 
+    .base {
+        display: grid;
+        min-height: 100dvh;
+        grid-template-rows:
+            auto 1fr auto;
+    }
+
     .title {
         text-align: center;
         margin-top: 10px;
@@ -97,46 +104,46 @@
     /*FORM*/
 
     .form-page {
-      min-height: 100vh; /* ocupa toda la pantalla */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-image: url('/images/login.jpeg');
-      background-size: cover;       /* que cubra toda el área */
-      background-position: center;  /* centrada */
-      background-repeat: no-repeat;
-      position: relative;
+        min-height: 115vh; /* ocupa toda la pantalla */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: url('/images/login.jpeg');
+        background-size: cover;       /* que cubra toda el área */
+        background-position: center;  /* centrada */
+        background-repeat: no-repeat;
+        position: relative;
     }
 
     .form-page::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4); /* oscurece un poco la imagen */
-      backdrop-filter: blur(2px);     /* desenfoque ligero */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4); /* oscurece un poco la imagen */
+        backdrop-filter: blur(2px);     /* desenfoque ligero */
     }
 
     .form-container {
-      position: relative;  /* para que no le afecte la capa oscura */
-      background-color: rgba(255, 255, 255, 0.9); /* blanco translúcido */
-      padding: 40px 35px;
-      border-radius: 15px;
-      max-width: 400px;
-      width: 90%;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      z-index: 2;
-      text-align: center;
+        position: relative;  /* para que no le afecte la capa oscura */
+        background-color: rgba(255, 255, 255, 0.9); /* blanco translúcido */
+        padding: 40px 35px;
+        border-radius: 15px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+        text-align: center;
     }
 
     .form-control {
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        padding: 10px;
     }
 
     .form-control:focus {
-      border-color: #800020;
-      box-shadow: 0 0 5px rgba(128, 0, 32, 0.3);
+        border-color: #800020;
+        box-shadow: 0 0 5px rgba(128, 0, 32, 0.3);
     }
 
     .form-check-input:checked {
