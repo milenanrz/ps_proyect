@@ -2,11 +2,11 @@
 {% block title %} Modificar usuario {% endblock %}
 {% block content %}
 
+<h2 class="title"><strong>Modificación de un usuario</strong></h2>
+
 <div class="form-page">
     <div class="form-container">
         <form method="post" enctype="multipart/form-data" action="/web/update_user/{{ user.id }}">
-
-            <h2 class="title"><strong>Modificación de un usuario</strong></h2>
 
             <!-- ID del usuario (solo lectura) -->
             <div class="form-floating mb-3">
@@ -44,19 +44,18 @@
             </div>
 
             <!-- Imagen actual -->
-            <div class="form-floating mb-3 text-center">
-                {% if user.profile_image_path %}
-                <p>Imagen actual:</p>
-                <img src="{{ user.profile_image_path }}" alt="Foto del usuario"
-                     style="max-height: 200px; border-radius: 10px; margin-bottom: 10px;">
+            <div class="mb-3">
+                {% if user.user_image_path %}
+                <img src="{{ user.user_image_path or '/images/default_photo.jpeg'}}" alt="Foto del usuario"
+                     width="150" class="rounded mb-2">
                 {% endif %}
-                <input class="form-control mt-2" type="file" name="profile_image" id="profile_image" accept="image/*">
-                <label for="profile_image">Nueva imagen (opcional)</label>
+                <input class="form-control" type="file" name="user_image" id="user_image" accept="image/*">
+                <label for="user_image">Nueva imagen (opcional)</label>
             </div>
 
             <button type="submit" class="btn-minimal">Modificar usuario</button>
         </form>
     </div>
 </div>
-
+<a type="button" class="btn-minimall" href="/web/all_users"> ← Regresar </a>
 {% endblock %}
