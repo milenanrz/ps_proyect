@@ -1,3 +1,4 @@
+from email.policy import default
 from enum import verify
 from typing import Optional
 
@@ -336,7 +337,7 @@ async def modify_user_process(
         genre: Optional[Genre] = Form(None),
         nationality: Optional[Nationality] = Form(None),
         description: Optional[str] = Form(None),
-        #user_image:Optional[UploadFile] = File(None),
+        user_image:Optional[UploadFile] = File(None),
         session: Session = Depends(get_session)
 ):
 
@@ -345,9 +346,9 @@ async def modify_user_process(
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
 
 
-    #if user_image and user_image.filename:
-        #image_url = await upload_img_supabase(photographer_image, subfolder="photographers")
-        #user.user_image_path = image_url
+    if user_image and user_image.filename:
+        image_url = await upload_img_supabase(user_image, subfolder="users")
+        user.user_image_path = image_url
 
     user_data = UserSQL(
         name=name,
@@ -391,26 +392,26 @@ async def get_search_process(
         request: Request,
         user_genre: Optional[str] = Form(None),
         user_nationality: Optional[str] = Form(None),
-        email: Optional[str] = Form(None),
-        estado: Optional[str] = Form(None),
+        user_email: Optional[str] = Form(None),
+        user_estado: Optional[str] = Form(None),
         session: Session = Depends(get_session)
 ):
 
-    if not user_genre and not user_nationality and not email and not estado:
-        return RedirectResponse("/web/all_photographers", status_code=303)
+    if not user_genre and not user_nationality and not user_email and not user_estado:
+        return RedirectResponse("/web/all_users", status_code=303)
 
 
     genre_enum = Genre(user_genre) if user_genre else None
     nationality_enum = Nationality(user_nationality) if user_nationality else None
 
-    if estado == "true":
+    if user_estado == "true":
         estado_bool = True
-    elif estado == "false":
+    elif user_estado == "false":
         estado_bool = False
     else:
         estado_bool = None
 
-    user = await crud.filter_user(session, genre_enum, nationality_enum, email, estado_bool)
+    user = await crud.filter_user(session, genre_enum, nationality_enum, user_email, estado_bool)
     return templates.TemplateResponse("admin_operations/search.html",
                                       {"request": request,
                                        "user": user,
@@ -527,6 +528,95 @@ async def get_photo_search_process(
                                       {"request": request,
                                        "photo": photo,
                                        "categories":[category.value for category in PhotographicStyle]})
+
+@router.get("/perfil", response_class=HTMLResponse)
+async def perfil(request: Request, session: Session = Depends(get_session)):
+    user_session = request.state.user
+    if not user_session:
+        return RedirectResponse("/web/login", status_code=303)
+
+    stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
+    user = (await session.exec(stmt)).first()
+
+    foto = user.user_image_path or "/images/default_photo.jpeg"
+
+
+    return templates.TemplateResponse(
+        "user_operations/perfil.html",
+        {"request": request,
+         "user": user,
+         "foto": foto}
+    )
+
+@router.get("/perfil/editar", response_class=HTMLResponse)
+async def editar_perfil(request: Request, session: Session = Depends(get_session)):
+    user_session = request.state.user
+    if not user_session:
+        return RedirectResponse("/web/login", status_code=303)
+
+    stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
+    user = (await session.exec(stmt)).first()
+
+    return templates.TemplateResponse("user_operations/editar_perfil.html",
+                                      {"request": request,
+                                       "user": user,
+                                       "genres": [genre.value for genre in Genre],
+                                       "nationalities": [nationality.value for nationality in Nationality]
+                                       })
+
+
+@router.post("/perfil/editar", response_class=HTMLResponse)
+async def actualizar_perfil(
+        request: Request,
+        name: str = Form(...),
+        genre: Optional[Genre] = Form(None),
+        nationality: Optional[Nationality] = Form(None),
+        user_image:Optional[UploadFile] = File(None),
+        session: Session = Depends(get_session)
+):
+    user_session = request.state.user
+    if not user_session:
+        return RedirectResponse("/web/login", status_code=303)
+
+    # Obtener usuario desde la BD
+    stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
+    user = (await session.exec(stmt)).first()
+
+    user.name = name
+    user.genre = genre
+    user.nationality = nationality
+
+    if user_image and user_image.filename:
+        image_url = await upload_img_supabase(user_image, subfolder="users")
+        user.user_image_path = image_url
+
+    user.updated_at = datetime.utcnow()
+    await session.commit()
+
+    response = RedirectResponse("/web/perfil", status_code=303)
+    user_session["name"] = name
+    set_session(response, user_session)
+
+    return response
+
+@router.post("/perfil/eliminar_foto", response_class=HTMLResponse)
+async def eliminar_foto(request: Request, session: Session = Depends(get_session)):
+    user_session = request.state.user
+    if not user_session:
+        return RedirectResponse("/web/login", status_code=303)
+
+    stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
+    user = (await session.exec(stmt)).first()
+
+    user.user_image_path = "/images/default_photo.jpeg"
+    user.updated_at = datetime.utcnow()
+
+    await session.commit()
+    await session.refresh(user)
+
+    response = RedirectResponse("/web/perfil", status_code=303)
+    set_session(response, user_session)
+    return response
 
 #--------------------------------------------------------- PHOTOGRAPHERS ENDPOINTS
 
