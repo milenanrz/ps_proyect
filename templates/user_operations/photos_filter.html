@@ -2,9 +2,9 @@
 {% block title %} Filtro {% endblock %}
 {% block content %}
 
-<div class="search-page">
-    <div class="search-container">
-        <form class="form-group" method="post" enctype="multipart/form-data" action="/web/photos_filter">
+<div class="form-page">
+    <div class="form-container">
+        <form method="post" enctype="multipart/form-data" action="/web/photos_filter">
             <div class="form-floating mb-3">
                 <select class="form-select" name="select_category" id="category">
                     <option value="">Todos los estilos fotográficos</option>
@@ -15,7 +15,7 @@
                 <label for="category"> Categoría </label>
             </div>
 
-            <button type="submit" class="btn-minimall">Buscar</button>
+            <button type="submit" class="btn-minimal">Buscar</button>
         </form>
     </div>
 </div>
