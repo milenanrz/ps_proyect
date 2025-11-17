@@ -2,11 +2,11 @@
 {% block title %} Agregar fotografía {% endblock %}
 {% block content %}
 
+<h2 class="title"><strong>Registro de una fotografía</strong></h2>
+
 <div class="form-page">
     <div class="form-container">
         <form method="post" enctype="multipart/form-data" action="/web/new_photo">
-
-            <h2 class="title"><strong>Registro de una fotografía</strong></h2>
 
             <div class="form-floating mb-3">
                 <input class="form-control" type="text" name="photographer_name" id="photographer_name" placeholder="Nombre">
@@ -48,5 +48,5 @@
         </form>
     </div>
 </div>
-
+<a type="button" class="btn-minimall" href="/web/all_photos"> ← Regresar </a>
 {% endblock %}

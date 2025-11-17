@@ -2,10 +2,11 @@
 {% block title %} Filtro {% endblock %}
 {% block content %}
 
+<h2 class="title"><strong>Filtro</strong></h2>
+
 <div class="form-page">
     <div class="form-container">
         <form method="post" enctype="multipart/form-data" action="/web/search_photo_by_category">
-            <h2 class="title"><strong>Filtro</strong></h2>
 
             <div class="form-floating mb-3">
                 <select class="form-select" name="select_category" id="category">
@@ -21,7 +22,7 @@
         </form>
     </div>
 </div>
-
+<a type="button" class="btn-minimall" href="/web/all_photos"> ← Regresar </a>
 <hr>
 <h2 class="title"><strong>Resultados</strong></h2>
 

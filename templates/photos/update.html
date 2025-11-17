@@ -2,11 +2,11 @@
 {% block title %} Modificar fotografía {% endblock %}
 {% block content %}
 
+<h2 class="title"><strong>Modificación fotografía</strong></h2>
+
 <div class="form-page">
     <div class="form-container">
         <form method="post" enctype="multipart/form-data" action="/web/update_photo/{{ photo.id }}">
-
-            <h2 class="title"><strong>Modificación de una fotografía</strong></h2>
 
             <!-- ID (solo lectura para referencia) -->
             <div class="form-floating mb-3">
@@ -51,12 +51,11 @@
             </div>
 
             <!-- Imagen -->
-            <div class="form-floating mb-3 text-center">
+            <div class="fmb-3">
                 {% if photo.photo_image_path %}
-                <p>Imagen actual:</p>
-                <img src="{{ photo.photo_image_path }}" alt="Foto actual" style="max-height: 200px; border-radius: 10px; margin-bottom: 10px;">
+                <img src="{{ photo.photo_image_path }}" alt="Foto actual" width="150" class="rounded mb-2">
                 {% endif %}
-                <input class="form-control mt-2" type="file" name="photo_image" id="photo_image" accept="image/*">
+                <input class="form-control" type="file" name="photo_image" id="photo_image" accept="image/*">
                 <label for="photo_image">Nueva fotografía (opcional)</label>
             </div>
 
@@ -64,5 +63,5 @@
         </form>
     </div>
 </div>
-
+<a type="button" class="btn-minimall" href="/web/all_photos"> ← Regresar </a>
 {% endblock %}
