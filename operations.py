@@ -55,8 +55,8 @@ async def filter_user(
         session:Session,
         user_genre:Genre,
         user_nationality:Nationality,
-        email:str,
-        estado:bool
+        user_email:str,
+        user_estado:bool
 ):
 
     query = select(UserSQL)
@@ -67,11 +67,11 @@ async def filter_user(
     if user_nationality:
         query = query.where(UserSQL.nationality == user_nationality)
 
-    if email:
-        query = query.where(UserSQL.email == email)
+    if user_email:
+        query = query.where(UserSQL.email == user_email)
 
-    if estado is not None:
-        query = query.where(UserSQL.is_alive == estado)
+    if user_estado is not None:
+        query = query.where(UserSQL.estado == user_estado)
 
     query = query.where(UserSQL.is_deleted == False)
 
