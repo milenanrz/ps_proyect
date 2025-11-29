@@ -3,7 +3,7 @@ from enum import verify
 from typing import Optional
 
 from fastapi import APIRouter, Request, Query, Depends, Form, File, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 
 from sqlmodel import Session, select
@@ -22,6 +22,7 @@ templates = Jinja2Templates(directory="templates")
 
 max_intentos = 3
 tiempo_bloqueo = 15
+default_photo = "/images/default_photo.jpeg"
 
 @router.get("/", response_class=HTMLResponse)
 async def home(request:Request, session: Session = Depends(get_session)):
@@ -44,7 +45,7 @@ async def home(request:Request, session: Session = Depends(get_session)):
     return templates.TemplateResponse("home.html", {"request": request,
                                                     "message": message,
                                                     "photographers": photographers,
-                                                    "photos": photos,})
+                                                    "photos": photos})
 
 
 @router.get("/search", response_class=HTMLResponse)
@@ -116,11 +117,20 @@ async def suggestions(query: str = "", session: Session = Depends(get_session)):
 #----------------------------------------------------------------- USERS AND ADMIN ENDPOINTS
 
 @router.get("/inicio", response_class=HTMLResponse)
-async def inicio(request:Request):
+async def inicio(request:Request, session: Session = Depends(get_session)):
     session_data = get_session_data(request)
     if not session_data:
         return RedirectResponse("/web/login", status_code=303)
-    return templates.TemplateResponse("user_operations/inicio.html", {"request": request, "name": session_data.get("name")})
+
+    photographers_query = (select(PhotographerSQL).where(PhotographerSQL.is_deleted == False))
+    photographers = (await session.scalars(photographers_query)).all()
+
+    photos_query = (select(PhotoSQL).where(PhotoSQL.is_deleted == False))
+    photos = (await session.scalars(photos_query)).all()
+    return templates.TemplateResponse("user_operations/inicio.html", {"request": request,
+                                                                      "name": session_data.get("name"),
+                                                                      "photographers": photographers,
+                                                                      "photos": photos})
 
 @router.get("/registro", response_class=HTMLResponse)
 async def registro(request:Request):
@@ -142,11 +152,13 @@ async def registro_process(
     existing_email = await session.scalar(select(UserSQL).where(UserSQL.email == email))
     existing_username = await session.scalar(select(UserSQL).where(UserSQL.name == name))
 
-    if existing_email and existing_username:
+    if existing_email or existing_username:
         return templates.TemplateResponse(
             "autentication/registro.html",
             {"request": request,
-             "error": "Email o username ya existente"}
+             "error": "Email o username ya existente",
+             "genres": [genre.value for genre in Genre],
+             "nationalities": [nationality.value for nationality in Nationality]}
         )
 
     user_data = UserSQL(
@@ -538,7 +550,7 @@ async def perfil(request: Request, session: Session = Depends(get_session)):
     stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
     user = (await session.exec(stmt)).first()
 
-    foto = user.user_image_path or "/images/default_photo.jpeg"
+    foto = user.user_image_path or default_photo
 
 
     return templates.TemplateResponse(
@@ -557,9 +569,12 @@ async def editar_perfil(request: Request, session: Session = Depends(get_session
     stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
     user = (await session.exec(stmt)).first()
 
+    foto = user.user_image_path or default_photo
+
     return templates.TemplateResponse("user_operations/editar_perfil.html",
                                       {"request": request,
                                        "user": user,
+                                       "foto": foto,
                                        "genres": [genre.value for genre in Genre],
                                        "nationalities": [nationality.value for nationality in Nationality]
                                        })
@@ -608,7 +623,7 @@ async def eliminar_foto(request: Request, session: Session = Depends(get_session
     stmt = select(UserSQL).where(UserSQL.email == user_session["email"])
     user = (await session.exec(stmt)).first()
 
-    user.user_image_path = "/images/default_photo.jpeg"
+    user.user_image_path = default_photo
     user.updated_at = datetime.utcnow()
 
     await session.commit()
@@ -617,6 +632,7 @@ async def eliminar_foto(request: Request, session: Session = Depends(get_session
     response = RedirectResponse("/web/perfil", status_code=303)
     set_session(response, user_session)
     return response
+
 
 #--------------------------------------------------------- PHOTOGRAPHERS ENDPOINTS
 
