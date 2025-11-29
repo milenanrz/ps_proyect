@@ -1,8 +1,10 @@
+import os
 from urllib.request import Request
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
 
 from starlette.responses import RedirectResponse
@@ -24,6 +26,7 @@ app = FastAPI(
     lifespan=lifespan)
 
 app.mount("/images", StaticFiles(directory="images"), name="images")
+
 templates = Jinja2Templates(directory="templates")
 
 app.include_router(photography.router, tags=["WEB"], prefix="/web")
@@ -45,3 +48,21 @@ async def add_user_to_templates(request: Request, call_next):
 
     response = await call_next(request)
     return response
+
+@app.get("/web/politica-datos")
+async def politica_datos():
+    # Directorio del archivo main.py
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    # Ruta del PDF en la raíz del proyecto
+    pdf_path = os.path.join(BASE_DIR, "politica_datos.pdf")
+
+    # Verificación por si el archivo no existe
+    if not os.path.exists(pdf_path):
+        return {"error": f"No se encontró el archivo en: {pdf_path}"}
+
+    return FileResponse(
+        pdf_path,
+        media_type="application/pdf",
+        filename="politica_datos.pdf"
+    )
