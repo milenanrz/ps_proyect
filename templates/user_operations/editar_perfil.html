@@ -8,10 +8,8 @@
         <div class="row">
             <!-- IZQUIERDA -->
             <div class="col-md-4 text-center">
-                {% if user and user.user_image_path %}
-                <img src="{{ user.user_image_path or '/images/default_photo.jpeg' }}" alt="Foto actual" class="rounded-circle mb-3"
-                     width="180" height="180" style="object-fit: cover;">
-                {% endif %}
+                <img src="{{ foto }}" alt="Foto actual" class="rounded-circle mb-3"
+                     width="180" height="180" style="object-fit: cover; box-shadow: 0 0 10px #8B0000, 0 0 20px #600000, 0 0 30px #600000;">
                 <input class="form-control mt-2" type="file" name="user_image" id="user_image" accept="image/*">
                 <label for="user_image">Cambiar foto del perfil</label>
             </div>
@@ -45,7 +43,8 @@
                     <label for="nationality">País</label>
                 </div>
 
-                <button class="btn-minimal">Guardar cambios</button>
+                <button class="btn-minimall">Guardar cambios</button>
+                <button href="/web/perfil" class="btn-minimall">Cancelar</button>
             </div>
         </div>
 
