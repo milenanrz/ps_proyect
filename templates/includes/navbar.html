@@ -3,7 +3,7 @@
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand" href="#"><img src="/images/logo.png" alt="logo" width="110" height="100"></a>
+        <a class="navbar-brand" href="/web/"><img src="/images/logo.png" alt="logo" width="110" height="100"></a>
         <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 
@@ -19,7 +19,7 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/web/login"> Iniciar Sesión </a>
                     </li>
-                {% elif request.state.user.email.endswith('@capacitation.com') %}
+                {% elif request.state.user.get('email') and request.state.user.get('email').endswith('@capacitation.com') %}
 
                     <li class="nav-item">
                       <a class="nav-link" href="/web/admin_dashboard">Home</a>
