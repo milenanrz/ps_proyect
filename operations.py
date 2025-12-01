@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import Dict, Any
 from models import UserSQL, PhotographerSQL, PhotoSQL
 from terms import *
+import random
 
 #----------------------------------------------------------- USERS OPERATIONS
 async def create_user(session: Session, user: UserSQL):
@@ -79,15 +80,24 @@ async def filter_user(
     users = results.scalars().all()
     return users
 
-"""async def change_password(session: Session, username:str, new_password: str):
-    user = await session.get(UserSQL, username)
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
+youtube_channels = [
+    {"name": "Peter McKinnon", "url": "https://www.youtube.com/user/petermckinnon24", "ratio": 5},
+    {"name": "Mango Street", "url": "https://www.youtube.com/c/MangoStreetLab", "ratio": 3},
+    {"name": "The Art of Photography", "url": "https://www.youtube.com/user/theartofphotography", "ratio": 4},
+    {"name": "Jessica Kobeissi", "url": "https://www.youtube.com/c/JessicaKobeissi", "ratio": 2},
+    {"name": "Photography Pro", "url": "https://www.youtube.com/c/PhotographyPro", "ratio": 1},
+    {"name": "Panto", "url": "https://www.youtube.com/@Pantounno", "ratio": 1},
+    {"name": "Hanns", "url": "https://www.youtube.com/@HannsSchmelzer", "ratio": 1},
+]
 
-    query = (update(UserSQL).where(UserSQL.name == username).values(password=new_password))
-    result = await session.execute(query)
-    await session.commit()"""
+def weighted_choice(items):
+    opciones = []
+    for item in items:
+        opciones.extend([item] * item["ratio"])
+    return random.choice(opciones)
 
+def get_random_youtube_channel():
+    return weighted_choice(youtube_channels)
 #------------------------------------------------------------------ PHOTOGRAPHERS OPERATIONS
 
 #Creation of one photographer in DB
