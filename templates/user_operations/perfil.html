@@ -29,10 +29,12 @@
         </div>
 
         <!-- Derecha -->
-
+        <div class="col-md-4 p-6">
+            <h3 class="title" style="color: #600000">Recomendación del día</h3>
+            <p><strong>{{ canal.name }}</strong></p>
+            <a href="{{ canal.url }}" class="btn btn-outline-dark" target="_blank">Visitar canal</a>
+        </div>
     </div>
 </div>
-
-
 
 {% endblock %}
