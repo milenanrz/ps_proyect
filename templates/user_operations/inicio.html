@@ -3,6 +3,151 @@
 {% block content %}
 
 <h1 class="title"><strong>Bienvenido {{ name }} a este espacio de aprendizaje</strong></h1>
-<a type="submit" class="btn-minimall" href="/web/photographers_list">Fotógrafos</a>
-<a type="submit" class="btn-minimall" href="/web/photos_list">Fotografías</a>
+<br>
+<div class="intro-container">
+    <div class="intro-text">
+        <p>
+            La fotografía, más que una técnica, es un lenguaje visual que ha acompañado la evolución
+            cultural, científica y tecnológica de la humanidad. A lo largo del tiempo, su desarrollo
+            ha permitido registrar momentos irrepetibles, documentar transformaciones sociales y
+            abrir nuevas posibilidades creativas. En esta sección encontrarás un recorrido por los
+            hitos más importantes que marcaron su historia y dieron forma a la práctica fotográfica
+            tal como la conocemos hoy.
+        </p>
+    </div>
+
+    <div class="carousel-container">
+        <div id="carouselExample" class="carousel slide" data-bs-wrap="false">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/camara.jpg" alt="cámara" class="card-image">
+                            <div class="card-content"><p>La fotografía es una forma de arte, documentación y comunicación
+                                que ha transformado profundamente la manera en que percibimos y registramos el mundo.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/camara-siglo-XIX.png" alt="cámara siglo XIX" class="card-image">
+                            <div class="card-content"><p>Su historia se remonta al siglo XIX, cuando la humanidad logró capturar
+                                por primera vez imágenes permanentes a través de procesos químicos y ópticos. Antes de eso,
+                                solo era posible reproducir escenas a mano, mediante la pintura o el dibujo.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/camara-oscura.png" alt="cámara oscura" class="card-image">
+                            <div class="card-content"><p>El punto de partida oficial se sitúa en 1826, cuando Joseph Nicéphore
+                                Niépce logró obtener la primera fotografía permanente conocida utilizando una cámara oscura
+                                y una placa de estaño recubierta con betún de Judea.
+                                <br>
+                                <a href="https://youtu.be/Kyhljuew_4I?feature=shared" target="_blank" style="color: #8B0000"> Conoce más de la cámara oscura</a>
+                            </p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/daguerrotipo.jpg" alt="daguerrotipo" class="card-image">
+                            <div class="card-content"><p>Poco después, Louis Daguerre perfeccionó este proceso con el daguerrotipo, considerado
+                                el primer sistema fotográfico comercial viable. Paralelamente, William Henry Fox Talbot desarrolló el
+                                calotipo, que introdujo el uso de negativos en papel y permitió múltiples copias de una misma imagen.
+                                <br>
+                                <a href="https://youtu.be/px_6VFzju3g?feature=shared" target="_blank" style="color: #8B0000"> Conoce más del daguerrotipo</a>
+                            </p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/pelicula-fotografica.jpg" alt="Película fotográfica" class="card-image">
+                            <div class="card-content"><p>A lo largo del tiempo, la fotografía evolucionó desde procesos lentos
+                                y complejos hacia métodos más accesibles y versátiles. La invención de la película
+                                fotográfica por George Eastman y el surgimiento de Kodak popularizaron la fotografía
+                                entre el público general.
+                            </p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/camara-compacta.jpg" alt="Cámara compacta" class="card-image">
+                            <div class="card-content"><p>El siglo XX trajo avances técnicos cruciales como la fotografía en color,
+                                cámaras más compactas y el desarrollo de nuevas corrientes artísticas y documentales.
+                            </p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-wrapper">
+                        <div class="horizontal-card">
+                            <img src="/images/camara-moderna.png" alt="Cámara moderna" class="card-image">
+                            <div class="card-content"><p>En la actualidad, la fotografía digital domina el panorama, facilitada
+                                por cámaras digitales y teléfonos inteligentes, junto con herramientas de edición y
+                                plataformas de difusión masiva como redes sociales.
+                            </p></div>
+                        </div>
+                    </div>
+                </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+    </div>
+</div>
+
+<h1 class="title" style="color: #600000">Consulta aquí los fotógrafos y sus fotografías</h1>
+
+<div class="row">
+    <div class="row-left">
+        <section class="consulta">
+            <h2><a href="/web/photographers_list">Fotógrafos</a></h2>
+            <div class="grid-container">
+                {% for photographer in photographers %}
+                <div class="card">
+                    <img src="{{ photographer.photographer_image_path }}" alt="{{ photographer.name }}">
+                    <h5>{{ photographer.name }}</h5>
+                    <p>{{ photographer.photographic_style_name.value }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <div class="row-right">
+        <section class="consulta">
+            <h2><a href="/web/photos_list">Fotografías</a></h2>
+            <div class="grid-container">
+                {% for photo in photos %}
+                <div class="card">
+                    <img src="{{ photo.photo_image_path }}" alt="{{ photo.title }}">
+                    <h5>{{ photo.title }}</h5>
+                    <p>{{ photo.photographer_name }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+
 {% endblock %}
