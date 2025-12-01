@@ -127,6 +127,7 @@ async def inicio(request:Request, session: Session = Depends(get_session)):
 
     photos_query = (select(PhotoSQL).where(PhotoSQL.is_deleted == False))
     photos = (await session.scalars(photos_query)).all()
+
     return templates.TemplateResponse("user_operations/inicio.html", {"request": request,
                                                                       "name": session_data.get("name"),
                                                                       "photographers": photographers,
@@ -551,13 +552,14 @@ async def perfil(request: Request, session: Session = Depends(get_session)):
     user = (await session.exec(stmt)).first()
 
     foto = user.user_image_path or default_photo
-
+    canal = crud.get_random_youtube_channel()
 
     return templates.TemplateResponse(
         "user_operations/perfil.html",
         {"request": request,
          "user": user,
-         "foto": foto}
+         "foto": foto,
+         "canal": canal}
     )
 
 @router.get("/perfil/editar", response_class=HTMLResponse)
@@ -632,7 +634,6 @@ async def eliminar_foto(request: Request, session: Session = Depends(get_session
     response = RedirectResponse("/web/perfil", status_code=303)
     set_session(response, user_session)
     return response
-
 
 #--------------------------------------------------------- PHOTOGRAPHERS ENDPOINTS
 
