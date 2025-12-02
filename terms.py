@@ -19,6 +19,7 @@ class PhotographicStyle(str, Enum):
 class Genre(str, Enum):
     Femenino = "Femenino"
     Masculino = "Masculino"
+    Otro = "Otro"
 
 
 class Nationality(str, Enum):
